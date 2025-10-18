@@ -1,0 +1,151 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Figma REST API (minimal for MCP)",
+    "version": "1.0.0"
+  },
+  "servers": [{ "url": "https://api.figma.com/v1" }],
+  "paths": {
+    "/files/{file_key}": {
+      "get": {
+        "operationId": "getFile",
+        "summary": "Get a Figma file",
+        "parameters": [
+          {
+            "name": "file_key",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated list of node IDs to include",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "depth",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "minimum": 1, "maximum": 4 }
+          },
+          {
+            "name": "geometry",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["paths"] }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/files/{file_key}/nodes": {
+      "get": {
+        "operationId": "getFileNodes",
+        "summary": "Get specific nodes from a Figma file",
+        "parameters": [
+          {
+            "name": "file_key",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "description": "Comma-separated list of node IDs",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/images/{file_key}": {
+      "get": {
+        "operationId": "getImages",
+        "summary": "Get rendered images for nodes in a file",
+        "parameters": [
+          {
+            "name": "file_key",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["jpg", "png", "svg", "pdf"] }
+          },
+          {
+            "name": "scale",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "number", "minimum": 0.01, "maximum": 4 }
+          }
+        ],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/files/{file_key}/images": {
+      "get": {
+        "operationId": "getFileImages",
+        "summary": "Get image fills in a file",
+        "parameters": [
+          {
+            "name": "file_key",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "getMe",
+        "summary": "Get current user info",
+        "responses": { "200": { "description": "OK" } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "figmaToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Figma-Token"
+      }
+    }
+  },
+  "security": [{ "figmaToken": [] }]
+}

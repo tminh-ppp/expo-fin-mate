@@ -1,0 +1,40 @@
+export enum ERouteTable {
+  ROOT = '/',
+  ONBOARD = '/onboard',
+  SIGIN_IN = '/sign-in',
+  SIGIN_UP = '/sign-up',
+  VERIFY_EMAIL = '/verify',
+  USER_INFO = '/user-information',
+  HOME = '/home',
+  ACCOUNT = '/account',
+  ABOUT = '/about',
+  PRIVACY_POLICY = '/privacy-policy',
+  TERMS = '/terms',
+  SUPPORT = '/support',
+  WALLET = '/wallet',
+  ANALYTICS = '/analytics',
+  BUDGET = '/budget',
+  BUDGET_CREATE = '/budget-create',
+  BUDGET_SETUP = '/budget-setup',
+  CATEGORY_CREATE = '/category-create',
+  CATEGORY_FORM = '/category-form',
+  SAVING_TARGET = '/saving-target',
+  SAVING_TARGET_CREATE = '/saving-target-create',
+  SAVING_TARGET_ENTRY = '/saving-target-entry',
+  SAVING_TARGET_HISTORY = '/saving-target-history',
+  SAVING_TARGET_EDIT = '/saving-target-edit',
+  SPLASH = '/splash',
+
+  WALLET_DETAIL = '/wallet-detail',
+  CREATE_WALLET = '/create-wallet',
+  CREATE_WALLET_FORM = '/create-wallet-form',
+  EDIT_WALLET = '/edit-wallet',
+
+  // Transactions
+  ADD_EXPENSE = '/add-expense',
+
+  // Loan tracking
+  LOAN = '/loan',
+  LOAN_DETAIL = '/loan-detail',
+  LOAN_ENTRY = '/loan-entry',
+}

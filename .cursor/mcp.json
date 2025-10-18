@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "figma": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-openapi",
+        "--spec",
+        "./mcp/figma-openapi.json",
+        "--server-url",
+        "https://api.figma.com/v1",
+        "--header",
+        "X-Figma-Token: $FIGMA_TOKEN"
+      ],
+      "env": {
+        "FIGMA_TOKEN": "${FIGMA_TOKEN}"
+      }
+    }
+  }
+}
